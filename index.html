@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KA IJO NIGHT STORE</title>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+
+<style>
+body{
+    background:#0b0b0b;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    padding:20px;
+}
+
+/* اسم المتجر */
+.store-name{
+    font-size:32px;
+    font-weight:bold;
+    color:#00f7ff;
+    text-shadow:0 0 15px #00f7ff;
+    margin-bottom:30px;
+}
+
+/* المدخلات */
+input, select, button{
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    font-size:16px;
+}
+
+button{
+    background:#6a00ff;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    box-shadow:0 0 20px #6a00ff;
+}
+
+/* رسالة */
+#msg{
+    color:#00ff99;
+    margin-top:20px;
+}
+
+/* زر الشات */
+.chat-btn{
+    position:fixed;
+    bottom:25px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+    font-size:20px;
+    text-decoration:none;
+    box-shadow:0 0 15px #25D366;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="store-name">🔥 KAIJO NIGHT STORE 🔥</div>
+
+<h2>🎮 طلب الشحن</h2>
+
+<select id="game">
+<option value="">اختر اللعبة</option>
+<option value="PUBG">PUBG Mobile</option>
+<option value="FreeFire">Free Fire</option>
+</select>
+
+<input id="playerId" placeholder="ID اللعبة">
+<input id="phone" placeholder="رقم الموبايل">
+<input id="amount" placeholder="الباقة">
+
+<button onclick="sendOrder()">تم التحويل</button>
+
+<p id="msg"></p>
+
+<!-- زر الشات -->
+<a class="chat-btn" href="https://wa.me/201282243097" target="_blank">💬</a>
+
+<script>
+
+const firebaseConfig = {
+apiKey: "PUT_KEY",
+authDomain: "PUT_DOMAIN",
+projectId: "PUT_ID",
+storageBucket: "PUT_BUCKET",
+messagingSenderId: "PUT_SENDER",
+appId: "PUT_APP"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function sendOrder(){
+
+let game = document.getElementById("game").value;
+let playerId = document.getElementById("playerId").value;
+let phone = document.getElementById("phone").value;
+let amount = document.getElementById("amount").value;
+
+if(game=="" || playerId=="" || phone=="" || amount==""){
+document.getElementById("msg").innerHTML="❌ أكمل البيانات أولًا";
+return;
+}
+
+db.collection("orders").add({
+game:game,
+playerId:playerId,
+phone:phone,
+amount:amount,
+status:"قيد المراجعة",
+time:Date.now()
+});
+
+document.getElementById("msg").innerHTML=
+"✅ تم استلام طلبك سيتم التنفيذ خلال 24 ساعة أو أقل";
+}
+
+</script>
+
+</body>
+</html>
